@@ -1,0 +1,40 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการทั้งหมด (200)
+GET {{host}}/bookings
+
+### กรองสองเงื่อนไข (200)
+GET {{host}}/bookings?room=R301&date=2026-12-14
+
+### ค้นหา (200)
+GET {{host}}/bookings/search?q=anan
+
+### อ่านรายตัว (200)
+GET {{host}}/bookings/3
+
+### สร้างรายการใหม่ (201)
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "room": "R401", "bookedBy": "มานี มีนา", "date": "2026-12-21", "startHour": 9, "hours": 2 }
+
+### แก้ไขบางเขตข้อมูล (200)
+PATCH {{host}}/bookings/3
+Content-Type: application/json
+
+{ "hours": 3 }
+
+### ลบรายการที่เพิ่งสร้าง (204)
+DELETE {{host}}/bookings/11
+
+### ผิด: ไม่พบรายการ (404)
+GET {{host}}/bookings/99
+
+### ผิด: date ผิดรูปแบบ (400)
+GET {{host}}/bookings?date=14-12-2026
+
+### ผิด: startHour นอกช่วง (400)
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "room": "R401", "bookedBy": "มานี มีนา", "date": "2026-12-21", "startHour": 20, "hours": 2 }

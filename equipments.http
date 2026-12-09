@@ -1,0 +1,54 @@
+//ไฟล์นี้คือ "ชุดคำสั่งทดสอบ API" ครับ ลองยิงคำขอไปที่เซิร์ฟเวอร์ แล้วดูว่าตอบถูกไหม
+@host = http://localhost:3000/v1
+
+### อ่านรายการทั้งหมด (200)
+GET {{host}}/equipments
+
+### แบ่งหน้า (200)
+GET {{host}}/equipments?page=1&limit=3
+
+### กรองสองเงื่อนไข (200)
+GET {{host}}/equipments?type=laptop&status=available
+
+### ค้นหา (200)
+GET {{host}}/equipments/search?q=canon
+
+### อ่านรายตัว (200)
+GET {{host}}/equipments/3
+
+### สร้างรายการใหม่ (201)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{ "name": "กล้อง GoPro Hero 12", "type": "camera", "status": "available", "pricePerDay": 280, "year": 2568 }
+
+### แก้ไขบางเขตข้อมูล (200)
+PATCH {{host}}/equipments/3
+Content-Type: application/json
+
+{ "status": "borrowed" }
+
+### ลบรายการที่เพิ่งสร้าง (204)
+DELETE {{host}}/equipments/11
+
+### ผิด: ไม่พบรายการ (404)
+GET {{host}}/equipments/99
+
+### ผิด: type ไม่อยู่ในรายการ (400)
+GET {{host}}/equipments?type=phone
+
+### ผิด: status ไม่อยู่ในรายการ (400)
+GET {{host}}/equipments?status=lost 
+
+### ลบรายการที่ 8
+DELETE {{host}}/equipments/8
+
+//@host = http://localhost:3000/v1
+
+### แก้สถานะของรายการที่ 1
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed"
+}

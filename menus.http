@@ -1,0 +1,37 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการทั้งหมด (200)
+GET {{host}}/menus
+
+### กรองสองเงื่อนไข (200)
+GET {{host}}/menus?shop=ร้านป้าแดง&maxPrice=45
+
+### ค้นหา (200)
+GET {{host}}/menus/search?q=coffee
+
+### อ่านรายตัว (200)
+GET {{host}}/menus/3
+
+### สร้างรายการใหม่ (201)
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "name": "ข้าวไข่เจียว", "shop": "ร้านป้าแดง", "category": "rice", "price": 35, "spicyLevel": 0 }
+
+### แก้ไขบางเขตข้อมูล (200)
+PATCH {{host}}/menus/3
+Content-Type: application/json
+
+{ "price": 50 }
+
+### ลบรายการที่เพิ่งสร้าง (204)
+DELETE {{host}}/menus/11
+
+### ผิด: ไม่พบรายการ (404)
+GET {{host}}/menus/99
+
+### ผิด: maxPrice ไม่ใช่ตัวเลข (400)
+GET {{host}}/menus?maxPrice=abc
+
+### ผิด: maxPrice ติดลบ (400)
+GET {{host}}/menus?maxPrice=-1
